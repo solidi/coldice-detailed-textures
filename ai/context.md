@@ -201,8 +201,38 @@ cd c:\hl-mods\workspace\detailed-textures
 6. Run `scan-gaps.ps1` against the map's folder; expect `Total gaps: 0`. Avoid
    `apply-gaps.ps1` on a hand-authored file — it trusts precedent over layout.
 
-Worked example: `frost_party_detail.txt` (add-on, 146 entries, every texture in
-`frost_party.map` plus its WAD's `+a`/`-1…-3` variants).
+Worked example: `frost_party_detail.txt` (add-on, 139 entries, every texture in
+`frost_party.map` plus its WAD's `+a`/`-1…-3` variants; updated after the map's
+Cold Ice reskin, see below).
+
+### After a Cold Ice reskin (`workspace/ai/map_retexture.md`)
+
+A reskin swaps textures in the `.map`, so the detail file must follow:
+
+1. List the reskinned map's face textures. Drop entries whose texture, and every
+   frame/tile variant of its family (`+0/+a…`, `-0…-9`), no longer appear. Keep `sky`.
+2. **Re-tinted twins inherit the original's detail.** The glacialcore/datafloe/coldice
+   `cir_*` twins are the same image re-coloured (same size, same layout), so a named
+   detail of the Half-Life original fits them exactly: `cir_c1c` → `c1a4_c1c`,
+   `cir_flr1` → `c1a1_flr1`, `cir_flr2c` → `c1a1_flr2a` (colour sibling of `c1a1_flr2c`),
+   `cir_gen95c` → `generic95c`, `cir_generic015n` → `generic015n`, `cirte4_flr02` →
+   `crete4_flr02`, `cir_silo2b` → `c1a4_silo2b`, `cir_pan1` → `-0c2a4_pan1`,
+   `cir_crate33` → `xcrate9a`. The twin list is in `ai/map_retexture.md` §4.
+3. A texture placed with `fit=1` (rescaled to its own size) keeps its own layout, so map
+   it by the *new* texture (e.g. `cir_pan1` swapped in for `trrm_pan4` uses the
+   `c2a4_pan1` relief, not `trrm_pan4`'s).
+4. New light textures need their WAD frames too (`+a~tnnl_lgt3`, `+a~generic86b` come
+   from halflife.wad, not from the add-on WAD).
+5. Coldice-only textures with no twin: exact TGA when it exists (`cir_rock11`,
+   `cir_rock16`, `cir_snow02`, `snowsphinc`, `stripes4`), otherwise a material checked
+   against the base image: diamond plate `cir_metal06` → `tnnl_flr12`, plank crate
+   `cir_crate17` → `cir_wood07a` (the `crate10_stalkyard`/`crate02` reliefs have
+   horizontal planks), snow/ice incl. `{icicle1` → `snow2`, painted/corrugated metal →
+   `dt_metal1`.
+6. Icicle strips bring `{icicle1` and `{invisible` (fully transparent; map it anyway so
+   `scan-gaps.ps1` reports 0 gaps).
+7. Verify as for a new map: TGAs exist with exact casing, no duplicate keys, map + WAD
+   frames covered, `scan-gaps.ps1` → `Total gaps: 0`.
 
 ### Previewing textures
 

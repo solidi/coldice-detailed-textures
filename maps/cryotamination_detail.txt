@@ -11,7 +11,8 @@
 //
 // Updated for the Cold Ice reskin (workspace/ai/map_retexture.md, ai/retexture/cryotamination_swaps.csv):
 // swapped-out originals and their frame/tile families retired, the new textures mapped. Re-tinted
-// twins (bir_bordl9, cir_gen95c, cir_pan1, cir_silo2b) reuse their Half-Life original's relief.
+// twins (bir_bordl9, cir_gen95c, cir_pan1, cir_silo2b) and the recoloured cir_c1a4i_w1a (cryotamination.wad)
+// reuse their Half-Life original's relief.
 
 // [texture name]	[detail texture name]		[hscale]	[vscale]
 
@@ -46,7 +47,6 @@ c1a3floor02         	detail/c1a3floor02             	1.0			1.0
 c1a3wall08          	detail/c1a3wall08              	1.0			1.0
 c1a4b_w1            	detail/c1a4b_w1                	1.0			1.0
 c1a4b_w3            	detail/c1a4b_w3                	1.0			1.0
-c1a4i_w1a           	detail/c1a4i_w1a               	1.0			1.0
 c1a4i_w1b           	detail/c1a4i_w1b               	1.0			1.0
 c1a4tnnl1d          	detail/c1a4tnnl1d              	1.0			1.0
 c2a1_w1             	detail/c2a1_w1                 	1.0			1.0
@@ -81,10 +81,10 @@ tnnl_w5             	detail/tnnl_w5                 	1.0			1.0
 {blue               	detail/{BLUE                   	1.0			1.0
 {fence3             	detail/{FENCE3                 	1.0			1.0
 {grass2             	detail/{GRASS2                 	1.0			1.0
-{rail1              	detail/{RAIL1                  	1.0			1.0
 sky                 	detail/SKY                     	1.0			1.0
 
 // Same-layout siblings (base and detail share structure)
+cir_c1a4i_w1a       	detail/c1a4i_w1a               	1.0			1.0
 bir_bordl9          	detail/babtech_bordl9          	1.0			1.0
 cir_gen95c          	detail/generic95c              	1.0			1.0
 cir_pan1            	detail/-0c2a4_pan1             	1.0			1.0
@@ -124,6 +124,8 @@ lab1_door2a         	detail/lab1_door2a_dark        	1.0			1.0
 +a~generic86b       	detail/crystallized1           	1.0			1.0
 
 // Generic materials
+{cir_rustyrail      	detail/dt_metal1               	1.0			1.0
+{cir_rustyrungs     	detail/dt_metal1               	1.0			1.0
 babtech_wall03      	detail/dt_metal1               	1.0			1.0
 cir_dedge           	detail/dt_metal1               	1.0			1.0
 cir_metal06         	detail/tnnl_flr12              	1.0			1.0
@@ -177,11 +179,8 @@ tnnl_w12            	detail/dt_metal1               	1.0			1.0
 {grate3a            	detail/dt_metal1               	1.0			1.0
 {grate4a            	detail/dt_metal1               	1.0			1.0
 {gratestep3         	detail/dt_metal1               	1.0			1.0
-{rail1b             	detail/dt_metal1               	1.0			1.0
 {rail1c             	detail/dt_metal1               	1.0			1.0
 {rail2              	detail/dt_metal1               	1.0			1.0
-{rustyrail          	detail/dt_metal1               	1.0			1.0
-{rustyrungs         	detail/dt_metal1               	1.0			1.0
 {tension5           	detail/dt_metal1               	1.0			1.0
 {tension6           	detail/dt_metal1               	1.0			1.0
 

@@ -262,7 +262,7 @@ Follow "Procedure" at the top of this file. Worked examples:
 - `frost_party_detail.txt` (add-on, 139 entries, every texture in `frost_party.map`
   plus its WAD's `+a`/`-1…-3` variants; updated after the map's Cold Ice reskin, see
   below).
-- `cryotamination_detail.txt` (add-on, 162 entries after the Cold Ice reskin; first
+- `cryotamination_detail.txt` (add-on, 160 entries after the Cold Ice reskin; first
   written for the original from every BMP in `add-ons/cryotamination/wads/cryotamination/`).
   Prefers exact TGAs over the
   habitual `dt_metal1` (`+0medkit`/`+amedkit`, `+0recharge`/`+arecharge`,

@@ -262,14 +262,15 @@ Follow "Procedure" at the top of this file. Worked examples:
 - `frost_party_detail.txt` (add-on, 139 entries, every texture in `frost_party.map`
   plus its WAD's `+a`/`-1…-3` variants; updated after the map's Cold Ice reskin, see
   below).
-- `cryotamination_detail.txt` (add-on, 167 entries, pre-reskin; covers every BMP in
-  `add-ons/cryotamination/wads/cryotamination/`). Prefers exact TGAs over the
+- `cryotamination_detail.txt` (add-on, 162 entries after the Cold Ice reskin; first
+  written for the original from every BMP in `add-ons/cryotamination/wads/cryotamination/`).
+  Prefers exact TGAs over the
   habitual `dt_metal1` (`+0medkit`/`+amedkit`, `+0recharge`/`+arecharge`,
-  `+a~generic86r`) and maps `-1…-3silo2_p2b` to `-0silo2_p2b` by the tiling rule.
-  Unverified layout picks: `c1a4tnnl1c` → `c1a4tnnl1`, `c1a4_silo4a` →
-  `c1a4_silo2b`, `crete4_trd02/03` and `tnnl_flr7b` → `crete4_flr01`,
-  `out_roof2` → `stone3`, `{grass1` → `rockout`. Needs a reskin pass once the map's
-  Cold Ice reskin lands.
+  `+a~generic86r`). Unverified layout picks: `c1a4tnnl1c` → `c1a4tnnl1`,
+  `c1a4_silo4a` → `c1a4_silo2b`, `crete4_trd02/03` and `tnnl_flr7b` → `crete4_flr01`,
+  `out_roof2` → `stone3`, `{grass1` → `rockout`. Reskin pass: 31 swapped-out
+  entries (incl. whole `-Nsilo2_p2b`/`-Nout_rk5`/`-Nsilo2_wall2` families) retired,
+  26 added; `{ladder2` → `{LADDER1` (same rail/rung layout, colour variant).
 
 ### After a Cold Ice reskin (`workspace/ai/map_retexture.md`)
 

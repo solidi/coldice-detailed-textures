@@ -315,10 +315,13 @@ PNG contact sheet for review.
 
 ### Validating a detail file
 
-Full check for one map (procedure step 5). `Test-Path` is case-insensitive on
-Windows, so this compares names with `-ccontains` to catch casing that would break
-on Linux. The WAD coverage line applies to add-ons; for core maps compare against
-the `.map` face list plus its WAD frames instead.
+Partial check for one map. `Test-Path` is case-insensitive on Windows, so this
+compares names with `-ccontains` to catch casing that would break on Linux. The
+WAD coverage line checks only the add-on WAD inventory. Passing this snippet is
+not sufficient to complete procedure step 5: separately compare the keys against
+the `.map` face list and active animation/tiling families from every referenced
+WAD, including shared WADs such as `halflife.wad`. For core maps, replace the
+add-on inventory check with that map-and-WAD comparison.
 
 ```powershell
 $m    = 'cryotamination'

@@ -1,6 +1,77 @@
-# Detailed Textures — AI Context
+---
+name: detail-textures
+description: >-
+  Author, update, or audit a Cold Ice Remastered map's detail-texture file
+  (detailed-textures/maps/<map>_detail.txt) — new core/add-on maps, maps after a
+  Cold Ice reskin, and project-wide TGA integrity sweeps.
+---
 
-Reference notes for working with the Cold Ice Remastered detailed-textures project.
+# Detail Textures — Skill and Context
+
+This file is both a **skill** (the step-by-step procedure below, to follow when
+doing the work) and the **context** behind it (format, conventions, tools, gotchas
+and history, from "Reference" on). Follow the procedure; consult the reference
+sections it points to when a step needs a decision.
+
+## When to use this skill
+
+- A new map (core or add-on) needs `maps/<map>_detail.txt`.
+- A map was reskinned (`workspace/ai/map_retexture.md` checklist step 10) and its
+  detail file must follow the new texture set.
+- A detail file references missing TGAs, has gaps, or a project-wide audit is due.
+
+Not for: creating or editing the TGA images themselves, or changing map textures.
+
+## Inputs and output
+
+| | Path (relative to `workspace/`) |
+| --- | --- |
+| Map source (core) | `maps/<m>/<m>.map` |
+| Map source (add-on) | `add-ons/<m>/maps/<m>/<m>.map` |
+| Map WAD (add-on) | `add-ons/<m>/wads/<m>/*.bmp` (one BMP per WAD texture) |
+| Detail images | `detailed-textures/gfx/detail/*.tga` |
+| Existing precedent | `detailed-textures/maps/*_detail.txt` |
+| **Output** | `detailed-textures/maps/<m>_detail.txt` |
+
+`detailed-textures` is a **git submodule**: commit the output there, then bump the
+submodule pointer in `hl-mods`.
+
+## Procedure
+
+1. **Inventory the textures.** List every brush-face texture in the `.map` (4th token
+   after the three `( x y z )` triples) plus every WAD-only animation frame
+   (`+a…`, `+1…+9`) and tiling variant (`-1…-9`) — see "Textures the `.map` does not
+   list". For add-ons the WAD BMP folder is the complete set; confirm the `.map` uses
+   nothing outside it (Cold Ice `cir_*` textures mean it was reskinned — use
+   "After a Cold Ice reskin"). Drop only tool textures (`null`, `clip`, `origin`,
+   `aaatrigger`, `hint`, `skip`, `bevel`); keep `sky`.
+2. **Gather evidence per texture.** Grep `maps/*_detail.txt` for existing mappings
+   and `gfx/detail/` for an exact-name TGA (watch for case, `+0`/`+a`, `-0` prefixes).
+3. **Decide per texture**, in this order (see "Mapping authoring patterns"):
+   1. exact-name TGA;
+   2. a verified **same-layout** sibling (tiling variant → `-0`/base, animation
+      frame → `+0`, colour-only variant, re-tinted `cir_*` twin);
+   3. a tileable material from the vetted table.
+   Precedent frequency is habit, not proof — a family-name match is not a layout
+   match. When unsure, preview the images ("Previewing textures"); if you can't,
+   choose the material and list the texture as unverified for the maintainer.
+4. **Write the file** in the format under "`_detail.txt` format", grouped as
+   `// Exact-name detail textures`, `// Same-layout siblings`,
+   `// Lights and liquids`, `// Generic materials`, with a header naming the
+   sources and the standard footer. Use the TGA's on-disk casing in targets.
+   Copy the layout of `maps/frost_party_detail.txt` or `maps/cryotamination_detail.txt`.
+5. **Validate** with the script under "Validating a detail file": every target TGA
+   exists with exact case, no duplicate keys, every WAD texture covered, and
+   `scan-gaps.ps1` reports `Total gaps: 0`. Don't run `apply-gaps.ps1` on a
+   hand-authored file.
+6. **Report** to the maintainer: entry count, departures from project precedent,
+   and the textures whose layout match was not visually verified.
+
+Done when step 5 passes and the file is committed in the submodule.
+
+---
+
+# Reference
 
 ## What detail textures are
 
@@ -186,24 +257,20 @@ cd c:\hl-mods\workspace\detailed-textures
 
 ### Adding a new map
 
-1. Locate the `.map` (core: `workspace/maps/<m>/`, add-on: `workspace/add-ons/<m>/maps/<m>/`)
-   and list its brush-face textures plus any WAD-only frames/tiling variants.
-2. For each texture, gather every existing project mapping (`scan-gaps.ps1` only shows
-   gaps for maps that already have a detail file, so for a brand-new map tally
-   `maps/*_detail.txt` directly) and check whether an exact-name TGA exists.
-3. Decide per texture: exact TGA → verified same-layout sibling → tileable material
-   (see "Named detail TGAs are layout-specific"). Look at the images when unsure (below).
-4. Hand-author `maps/<mapname>_detail.txt` in the format above, grouped by confidence
-   with the standard footer. Skip only tool textures (`null`, `clip`, `origin`,
-   `aaatrigger`, …).
-5. Verify every `detail/<X>` exists as `gfx/detail/<X>.tga` with matching case, there
-   are no duplicate keys, and every map + WAD texture is covered.
-6. Run `scan-gaps.ps1` against the map's folder; expect `Total gaps: 0`. Avoid
-   `apply-gaps.ps1` on a hand-authored file — it trusts precedent over layout.
+Follow "Procedure" at the top of this file. Worked examples:
 
-Worked example: `frost_party_detail.txt` (add-on, 139 entries, every texture in
-`frost_party.map` plus its WAD's `+a`/`-1…-3` variants; updated after the map's
-Cold Ice reskin, see below).
+- `frost_party_detail.txt` (add-on, 139 entries, every texture in `frost_party.map`
+  plus its WAD's `+a`/`-1…-3` variants; updated after the map's Cold Ice reskin, see
+  below).
+- `cryotamination_detail.txt` (add-on, 160 entries after the Cold Ice reskin; first
+  written for the original from every BMP in `add-ons/cryotamination/wads/cryotamination/`).
+  Prefers exact TGAs over the
+  habitual `dt_metal1` (`+0medkit`/`+amedkit`, `+0recharge`/`+arecharge`,
+  `+a~generic86r`). Unverified layout picks: `c1a4tnnl1c` → `c1a4tnnl1`,
+  `c1a4_silo4a` → `c1a4_silo2b`, `crete4_trd02/03` and `tnnl_flr7b` → `crete4_flr01`,
+  `out_roof2` → `stone3`, `{grass1` → `rockout`. Reskin pass: 31 swapped-out
+  entries (incl. whole `-Nsilo2_p2b`/`-Nout_rk5`/`-Nsilo2_wall2` families) retired,
+  26 added; `{ladder2` → `{LADDER1` (same rail/rung layout, colour variant).
 
 ### After a Cold Ice reskin (`workspace/ai/map_retexture.md`)
 
@@ -238,15 +305,49 @@ A reskin swaps textures in the `.map`, so the detail file must follow:
 
 Viewing images beats guessing from names. Base textures for add-ons are plain BMPs;
 `gfx/detail` TGAs are type 2 (raw) or type 10 (RLE), 24/32-bpp, which
-`System.Drawing` cannot open and Python/PIL is not installed. A ~15-line C# TGA
+`System.Drawing` cannot open and Python/PIL is not installed. Agent image viewers
+read only PNG/JPEG/WebP/GIF, so neither format can be viewed directly — convert first
+(BMP → PNG via `System.Drawing.Bitmap.Save`). A ~15-line C# TGA
 decoder loaded via `Add-Type -ReferencedAssemblies System.Drawing.Common,System.Drawing.Primitives`
 (header bytes 12–17 = width, height, bpp, descriptor; bit 5 of the descriptor = top-down;
 RLE packets: high bit = run) is enough to render base/detail pairs side by side into a
 PNG contact sheet for review.
 
+### Validating a detail file
+
+Partial check for one map. `Test-Path` is case-insensitive on Windows, so this
+compares names with `-ccontains` to catch casing that would break on Linux. The
+WAD coverage line checks only the add-on WAD inventory. Passing this snippet is
+not sufficient to complete procedure step 5: separately compare the keys against
+the `.map` face list and active animation/tiling families from every referenced
+WAD, including shared WADs such as `halflife.wad`. For core maps, replace the
+add-on inventory check with that map-and-WAD comparison.
+
+```powershell
+$m    = 'cryotamination'
+$root = 'c:\hl-mods\workspace\detailed-textures'
+$tgas = (Get-ChildItem "$root\gfx\detail" -Filter *.tga).BaseName
+$keys = @()
+Get-Content "$root\maps\${m}_detail.txt" | ForEach-Object {
+    $t = $_.Trim(); if (-not $t -or $t.StartsWith('//')) { return }
+    $p = $t -split '\s+'; $keys += $p[0]
+    if ($tgas -cnotcontains ($p[1] -replace '^detail/','')) { "MISSING/CASE: $($p[0]) -> $($p[1])" }
+}
+"entries: $($keys.Count)"
+$keys | Group-Object | Where-Object Count -gt 1 | ForEach-Object { "DUP: $($_.Name)" }
+(Get-ChildItem "c:\hl-mods\workspace\add-ons\$m\wads\$m" -Filter *.bmp).BaseName.ToLower() |
+    Where-Object { $_ -notin 'aaatrigger','clip','null','origin' -and $_ -notin $keys } |
+    ForEach-Object { "UNCOVERED: $_" }
+Push-Location $root
+.\scripts\scan-gaps.ps1 -DetailDir .\maps -MapsDir ..\add-ons\$m\maps | Select-Object -Last 3
+Pop-Location
+```
+
+Pass = only `entries: N` and `Total gaps: 0` printed.
+
 ### Validating that detail TGAs exist
 
-Quick PowerShell check for a single file:
+Quick (case-insensitive) PowerShell check for a single file:
 
 ```powershell
 $map = 'suspension'

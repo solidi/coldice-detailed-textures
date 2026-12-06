@@ -1,0 +1,190 @@
+// Detail textures for cryotamination
+// Detail texture project for Cold Ice Remastered
+// Created by GitHub Copilot, 2026
+//
+// Sources: workspace/add-ons/cryotamination/maps/cryotamination/cryotamination.map (brush faces)
+// and workspace/add-ons/cryotamination/wads/cryotamination/*.bmp (animation frames and
+// random-tiling variants the engine swaps in at runtime but the .map never names).
+// Named detail TGAs are layout-specific reliefs of their own base texture, so they are
+// only reused on siblings that share the same layout; everything else gets a tileable
+// material (dt_metal1, wall_generic, crete4_flr01, rockout, stone3, METAL_BORD05).
+//
+// Updated for the Cold Ice reskin (workspace/ai/map_retexture.md, ai/retexture/cryotamination_swaps.csv):
+// swapped-out originals and their frame/tile families retired, the new textures mapped. Re-tinted
+// twins (bir_bordl9, cir_gen95c, cir_pan1, cir_silo2b) and the recoloured cir_c1a4i_w1a (cryotamination.wad)
+// reuse their Half-Life original's relief.
+
+// [texture name]	[detail texture name]		[hscale]	[vscale]
+
+// Exact-name detail textures
+babtech_wall01a     	detail/babtech_wall01a         	1.0			1.0
+c3a2a_tnk1          	detail/c3a2a_tnk1              	1.0			1.0
+cir_rock11          	detail/cir_rock11              	1.0			1.0
+cir_snow01          	detail/cir_snow01              	1.0			1.0
+cir_snow02          	detail/cir_snow02              	1.0			1.0
+-0crete2_flr04      	detail/-0crete2_flr04          	1.0			1.0
+-1crete2_flr04      	detail/-0crete2_flr04          	1.0			1.0
+-2crete2_flr04      	detail/-0crete2_flr04          	1.0			1.0
+-3crete2_flr04      	detail/-0crete2_flr04          	1.0			1.0
+-0genpipe1          	detail/-0genpipe1              	1.0			1.0
+-1genpipe1          	detail/-0genpipe1              	1.0			1.0
+-2genpipe1          	detail/-0genpipe1              	1.0			1.0
+-0out_crt2a         	detail/-0out_crt2a             	1.0			1.0
+-1out_crt2a         	detail/-0out_crt2a             	1.0			1.0
+-2out_crt2a         	detail/-0out_crt2a             	1.0			1.0
+-3out_crt2a         	detail/-0out_crt2a             	1.0			1.0
+-0out_w3            	detail/-0out_w3                	1.0			1.0
+-1out_w3            	detail/-0out_w3                	1.0			1.0
+-0tnnl_w12a         	detail/tnnl_w12a               	1.0			1.0
+-1tnnl_w12a         	detail/tnnl_w12a               	1.0			1.0
+-2tnnl_w12a         	detail/tnnl_w12a               	1.0			1.0
++0medkit            	detail/+0medkit                	1.0			1.0
++amedkit            	detail/+amedkit                	1.0			1.0
++0recharge          	detail/+0recharge              	1.0			1.0
++arecharge          	detail/+arecharge              	1.0			1.0
+c1a1c_w2            	detail/c1a1c_w2                	1.0			1.0
+c1a3floor02         	detail/c1a3floor02             	1.0			1.0
+c1a3wall08          	detail/c1a3wall08              	1.0			1.0
+c1a4b_w1            	detail/c1a4b_w1                	1.0			1.0
+c1a4b_w3            	detail/c1a4b_w3                	1.0			1.0
+c1a4i_w1b           	detail/c1a4i_w1b               	1.0			1.0
+c1a4tnnl1d          	detail/c1a4tnnl1d              	1.0			1.0
+c2a1_w1             	detail/c2a1_w1                 	1.0			1.0
+c2a4e_w1            	detail/c2a4e_w1                	1.0			1.0
+c2a4e_w1b           	detail/c2a4e_w1b               	1.0			1.0
+c3a1_w1             	detail/c3a1_w1                 	1.0			1.0
+c3a1_w2a            	detail/c3a1_w2a                	1.0			1.0
+c3a1_w5a            	detail/c3a1_w5a                	1.0			1.0
+c3a1_w5d            	detail/c3a1_w5d                	1.0			1.0
+con1_wall01p        	detail/con1_wall01p            	1.0			1.0
+crete1_wall01       	detail/crete1_wall01           	1.0			1.0
+crete3_flr04        	detail/crete3_flr04            	1.0			1.0
+crete4_trd01        	detail/crete4_trd01            	1.0			1.0
+crete4_wall01b      	detail/crete4_wall01b          	1.0			1.0
+duct_vnt2           	detail/duct_vnt2               	1.0			1.0
+generic015h         	detail/generic015h             	1.0			1.0
+generic034a         	detail/generic034a             	1.0			1.0
+medkitedge1         	detail/MEDKITEDGE1             	1.0			1.0
+out_grnd2           	detail/out_grnd2               	1.0			1.0
+out_pave1           	detail/out_pave1               	1.0			1.0
+out_pave2           	detail/out_pave2               	1.0			1.0
+out_w8dr1           	detail/out_w8dr1               	1.0			1.0
+rechargeedge1       	detail/RECHARGEEDGE1           	1.0			1.0
+silo2_brd1b         	detail/silo2_brd1b             	1.0			1.0
+silo2_w2b           	detail/silo2_w2b               	1.0			1.0
+silo2_wet4d         	detail/silo2_wet4d             	1.0			1.0
+silo2_wetdr         	detail/silo2_wetdr             	1.0			1.0
+tnnl_flr6b          	detail/tnnl_flr6b              	1.0			1.0
+tnnl_flr7c          	detail/tnnl_flr7c              	1.0			1.0
+tnnl_lgtbrd2        	detail/tnnl_lgtbrd2            	1.0			1.0
+tnnl_w5             	detail/tnnl_w5                 	1.0			1.0
+{blue               	detail/{BLUE                   	1.0			1.0
+{fence3             	detail/{FENCE3                 	1.0			1.0
+{grass2             	detail/{GRASS2                 	1.0			1.0
+sky                 	detail/SKY                     	1.0			1.0
+
+// Same-layout siblings (base and detail share structure)
+cir_c1a4i_w1a       	detail/c1a4i_w1a               	1.0			1.0
+bir_bordl9          	detail/babtech_bordl9          	1.0			1.0
+cir_gen95c          	detail/generic95c              	1.0			1.0
+cir_pan1            	detail/-0c2a4_pan1             	1.0			1.0
+cir_silo2b          	detail/c1a4_silo2b             	1.0			1.0
+{ladder2            	detail/{LADDER1                	1.0			1.0
+-0silo2_p2          	detail/silo2_p2                	1.0			1.0
+-1silo2_p2          	detail/silo2_p2                	1.0			1.0
+-2silo2_p2          	detail/silo2_p2                	1.0			1.0
+-3silo2_p2          	detail/silo2_p2                	1.0			1.0
+c1a4_silo3          	detail/c1a4_silo2b             	1.0			1.0
+c1a4_silo4a         	detail/c1a4_silo2b             	1.0			1.0
+c1a4tnnl1c          	detail/c1a4tnnl1               	1.0			1.0
+crete3_ceil03       	detail/crete3_ceil01           	1.0			1.0
+duct_wall03         	detail/duct_wall02             	1.0			1.0
+generic031          	detail/METAL_BORD05            	1.0			1.0
+lab1_door2a         	detail/lab1_door2a_dark        	1.0			1.0
+
+// Lights and liquids
++0~tnnl_lgt3        	detail/+0~tnnl_lgt4            	1.0			1.0
++a~tnnl_lgt3        	detail/+0~tnnl_lgt4            	1.0			1.0
++0~light5a          	detail/crystallized1           	1.0			1.0
++a~light5a          	detail/crystallized1           	1.0			1.0
+!cir_water01        	detail/!WATERBLUE              	1.0			1.0
+!waterblue          	detail/!WATERBLUE              	1.0			1.0
+~trn_lt1            	detail/~trn_lt1                	1.0			1.0
++0~fifts_lght3      	detail/+0~fifts_lght3          	1.0			1.0
++a~fifts_lght3      	detail/+0~fifts_lght3          	1.0			1.0
++0~fifties_lgt2     	detail/+0~fifts_lght3          	1.0			1.0
++a~fifties_lgt2     	detail/+0~fifts_lght3          	1.0			1.0
++0~light6a          	detail/+0~LIGHT6A              	1.0			1.0
++a~light6a          	detail/+a~light6a              	1.0			1.0
++0~tnnl_lgt2        	detail/+0~tnnl_lgt2            	1.0			1.0
++a~tnnl_lgt2        	detail/+0~tnnl_lgt2            	1.0			1.0
++0~generic86r       	detail/+a~generic86r           	1.0			1.0
++a~generic86r       	detail/+a~generic86r           	1.0			1.0
++0~generic86b       	detail/crystallized1           	1.0			1.0
++a~generic86b       	detail/crystallized1           	1.0			1.0
+
+// Generic materials
+{cir_rustyrail      	detail/dt_metal1               	1.0			1.0
+{cir_rustyrungs     	detail/dt_metal1               	1.0			1.0
+babtech_wall03      	detail/dt_metal1               	1.0			1.0
+cir_dedge           	detail/dt_metal1               	1.0			1.0
+cir_metal06         	detail/tnnl_flr12              	1.0			1.0
+cir_metal07         	detail/dt_metal1               	1.0			1.0
+cir_metal11         	detail/dt_metal1               	1.0			1.0
+cir_mount01         	detail/rockout                 	1.0			1.0
+cir_pipe01          	detail/dt_metal1               	1.0			1.0
+cir_rock07          	detail/cir_rocks08             	1.0			1.0
+{icicle1            	detail/snow2                   	1.0			1.0
+{invisible          	detail/dt_metal1               	1.0			1.0
+-0crete4w3          	detail/wall_generic            	1.0			1.0
+-1crete4w3          	detail/wall_generic            	1.0			1.0
+-2crete4w3          	detail/wall_generic            	1.0			1.0
+-3crete4w3          	detail/wall_generic            	1.0			1.0
+-0silo2_wall1       	detail/dt_metal1               	1.0			1.0
+-1silo2_wall1       	detail/dt_metal1               	1.0			1.0
+-2silo2_wall1       	detail/dt_metal1               	1.0			1.0
+-3silo2_wall1       	detail/dt_metal1               	1.0			1.0
+-4silo2_wall1       	detail/dt_metal1               	1.0			1.0
+-5silo2_wall1       	detail/dt_metal1               	1.0			1.0
++0~drkmtls1         	detail/dt_metal1               	1.0			1.0
++a~drkmtls1         	detail/dt_metal1               	1.0			1.0
+basewall01d         	detail/wall_generic            	1.0			1.0
+c1a0a_w5b           	detail/dt_metal1               	1.0			1.0
+c1a4_w6             	detail/dt_metal1               	1.0			1.0
+c2a3_door           	detail/dt_metal1               	1.0			1.0
+c3a2a_w1m           	detail/dt_metal1               	1.0			1.0
+c3a2sign04          	detail/dt_metal1               	1.0			1.0
+c3a2sign22          	detail/dt_metal1               	1.0			1.0
+c3a2sign29          	detail/dt_metal1               	1.0			1.0
+c3a2sign42          	detail/dt_metal1               	1.0			1.0
+crete4_trd02        	detail/crete4_flr01            	1.0			1.0
+crete4_trd03        	detail/crete4_flr01            	1.0			1.0
+generic015d         	detail/dt_metal1               	1.0			1.0
+generic015e         	detail/dt_metal1               	1.0			1.0
+generic030          	detail/dt_metal1               	1.0			1.0
+generic77           	detail/dt_metal1               	1.0			1.0
+generic101a2        	detail/dt_metal1               	1.0			1.0
+generic118          	detail/dt_metal1               	1.0			1.0
+lab1_cab2           	detail/dt_metal1               	1.0			1.0
+lab5_c2b            	detail/dt_metal1               	1.0			1.0
+lab5_c2d            	detail/dt_metal1               	1.0			1.0
+out_roof2           	detail/stone3                  	1.0			1.0
+silo2_w3brd         	detail/dt_metal1               	1.0			1.0
+tnnl_flr7b          	detail/crete4_flr01            	1.0			1.0
+tnnl_w1b            	detail/dt_metal1               	1.0			1.0
+tnnl_w6_2           	detail/dt_metal1               	1.0			1.0
+tnnl_w12            	detail/dt_metal1               	1.0			1.0
+{fence              	detail/dt_metal1               	1.0			1.0
+{grass1             	detail/rockout                 	1.0			1.0
+{grate3a            	detail/dt_metal1               	1.0			1.0
+{grate4a            	detail/dt_metal1               	1.0			1.0
+{gratestep3         	detail/dt_metal1               	1.0			1.0
+{rail1c             	detail/dt_metal1               	1.0			1.0
+{rail2              	detail/dt_metal1               	1.0			1.0
+{tension5           	detail/dt_metal1               	1.0			1.0
+{tension6           	detail/dt_metal1               	1.0			1.0
+
+// End detail texture file.
+// What are you doing here? 
+// I hope you have not modified something...
+// If you did.. I hope you knew what you're doing...

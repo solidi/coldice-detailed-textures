@@ -11,7 +11,9 @@ description: >-
 This file is both a **skill** (the step-by-step procedure below, to follow when
 doing the work) and the **context** behind it (format, conventions, tools, gotchas
 and history, from "Reference" on). Follow the procedure; consult the reference
-sections it points to when a step needs a decision.
+sections it points to when a step needs a decision. Inside `hl-mods` the same
+procedure is the `detail-textures` skill (`.github/skills/detail-textures/SKILL.md`);
+update both when it changes.
 
 ## When to use this skill
 

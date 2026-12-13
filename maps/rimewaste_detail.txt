@@ -39,9 +39,6 @@ c3a1b_w1a           	detail/c3a1b_w1a               	1.0			1.0
 cir_snow01          	detail/cir_snow01              	1.0			1.0
 cir_snow02          	detail/cir_snow02              	1.0			1.0
 con1_wall01p        	detail/con1_wall01p            	1.0			1.0
-crate09             	detail/crate09                 	1.0			1.0
-crate09b            	detail/crate09b                	1.0			1.0
-crate09c            	detail/crate09c                	1.0			1.0
 crete2_flr02        	detail/crete2_flr02            	1.0			1.0
 crete3_flr04        	detail/crete3_flr04            	1.0			1.0
 crete4_flr01        	detail/crete4_flr01            	1.0			1.0
@@ -88,8 +85,10 @@ tnnl_w5g            	detail/tnnl_w5g                	1.0			1.0
 tnnl_w6             	detail/tnnl_w6                 	1.0			1.0
 tnnl_w7b            	detail/tnnl_w7b                	1.0			1.0
 trk_pipe            	detail/trk_pipe                	1.0			1.0
+cir_crate15         	detail/cir_crate15             	1.0			1.0
 
 // Same-layout siblings (base and detail share structure)
+cir_crate11         	detail/cir_crate16             	1.0			1.0
 -0silo2_p2          	detail/silo2_p2                	1.0			1.0
 -1silo2_p2          	detail/silo2_p2                	1.0			1.0
 -2silo2_p2          	detail/silo2_p2                	1.0			1.0
@@ -140,8 +139,8 @@ fifties_cmp3a       	detail/fifties_cmp3b           	1.0			1.0
 +0~light2a          	detail/crystallized1           	1.0			1.0
 +a~light2a          	detail/crystallized1           	1.0			1.0
 ~trn_lt1b           	detail/crystallized1           	1.0			1.0
-+0buttonlite        	detail/crystallized1           	1.0			1.0
-+abuttonlite        	detail/crystallized1           	1.0			1.0
++0cir_btnlite        	detail/crystallized1           	1.0			1.0
++acir_btnlite        	detail/crystallized1           	1.0			1.0
 +agymlight          	detail/crystallized1           	1.0			1.0
 cir_c1a3blue        	detail/crystallized1           	1.0			1.0
 ~light3f            	detail/light3b                 	1.0			1.0

@@ -279,8 +279,9 @@ Follow "Procedure" at the top of this file. Worked examples:
   `out_roof2` → `stone3`, `{grass1` → `rockout`. Reskin pass: 31 swapped-out
   entries (incl. whole `-Nsilo2_p2b`/`-Nout_rk5`/`-Nsilo2_wall2` families) retired,
   26 added; `{ladder2` → `{LADDER1` (same rail/rung layout, colour variant).
-- `rimewaste_detail.txt` (add-on, 325 entries, written once for the already-reskinned
-  map). Keys = the reskinned `.map` faces plus every `+N`/`+a`/`-N` member of the
+- `rimewaste_detail.txt` (add-on, 324 entries, written once for the already-reskinned
+  map; review round 3 retired `crate09/b/c` for `cir_crate11` → `cir_crate16` and
+  `cir_crate15`). Keys = the reskinned `.map` faces plus every `+N`/`+a`/`-N` member of the
   families it uses, looked up in the base WADs *and* the add-on WAD (a swapped-in
   `+0~light5a` or `-0silo2_p2` brings frames/tiles from halflife.wad). 74 exact TGAs,
   41 same-layout siblings, 15 lights/liquids, 195 materials (mostly `dt_metal1`).

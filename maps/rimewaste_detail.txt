@@ -16,7 +16,7 @@
 // Exact-name detail textures
 -0tnnl_flr1         	detail/-0tnnl_flr1             	1.0			1.0
 !waterblue          	detail/!WATERBLUE              	1.0			1.0
-{grass2             	detail/{GRASS2                 	1.0			1.0
+{cir_grass2         	detail/{GRASS2                 	1.0			1.0
 +0~c2a4_cmp1        	detail/+0~C2A4_CMP1            	1.0			1.0
 +0~generic85        	detail/+0~generic85            	1.0			1.0
 +0~light6a          	detail/+0~LIGHT6A              	1.0			1.0
@@ -190,7 +190,7 @@ cir_c1a3blue        	detail/crystallized1           	1.0			1.0
 {cir_rustyrail      	detail/dt_metal1               	1.0			1.0
 {duct_vnt           	detail/dt_metal1               	1.0			1.0
 {fence              	detail/dt_metal1               	1.0			1.0
-{grass1             	detail/rockout                 	1.0			1.0
+{cir_grass1         	detail/rockout                 	1.0			1.0
 {grate3a            	detail/dt_metal1               	1.0			1.0
 {grate4a            	detail/dt_metal1               	1.0			1.0
 {gratestep2         	detail/dt_metal1               	1.0			1.0
@@ -199,7 +199,7 @@ cir_c1a3blue        	detail/crystallized1           	1.0			1.0
 {grid2              	detail/dt_metal1               	1.0			1.0
 {invisible          	detail/dt_metal1               	1.0			1.0
 {tension5           	detail/dt_metal1               	1.0			1.0
-{vine1              	detail/rockout                 	1.0			1.0
+{cir_vine1          	detail/rockout                 	1.0			1.0
 +0~c2a4_cmp2        	detail/dt_metal1               	1.0			1.0
 +0~c2a4_w2          	detail/dt_metal1               	1.0			1.0
 +0lab1_comp9a2      	detail/dt_metal1               	1.0			1.0

@@ -149,6 +149,7 @@ cir_c1a3blue        	detail/crystallized1           	1.0			1.0
 {icicle1            	detail/snow2                   	1.0			1.0
 
 // Generic materials
+{cir_procarea3      	detail/wall_generic            	1.0			1.0
 -0babtech_flr10     	detail/dt_metal1               	1.0			1.0
 -0c1a4_fuel         	detail/dt_metal1               	1.0			1.0
 -0lab1_w4gad        	detail/dt_metal1               	1.0			1.0

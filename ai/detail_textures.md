@@ -45,14 +45,17 @@ submodule pointer in `hl-mods`.
    (`+a…`, `+1…+9`) and tiling variant (`-1…-9`) — see "Textures the `.map` does not
    list". For add-ons the WAD BMP folder is the complete set; confirm the `.map` uses
    nothing outside it (Cold Ice `cir_*` textures mean it was reskinned — use
-   "After a Cold Ice reskin"). Drop only tool textures (`null`, `clip`, `origin`,
+   "After a Cold Ice reskin"; a map with no detail file yet that is already
+   reskinned takes its families' frames/tiles from the base WADs too, since swapped-in
+   textures such as `+0~light5a` are not in the add-on BMP folder). Drop only tool textures (`null`, `clip`, `origin`,
    `aaatrigger`, `hint`, `skip`, `bevel`); keep `sky`.
 2. **Gather evidence per texture.** Grep `maps/*_detail.txt` for existing mappings
    and `gfx/detail/` for an exact-name TGA (watch for case, `+0`/`+a`, `-0` prefixes).
 3. **Decide per texture**, in this order (see "Mapping authoring patterns"):
    1. exact-name TGA;
    2. a verified **same-layout** sibling (tiling variant → `-0`/base, animation
-      frame → `+0`, colour-only variant, re-tinted `cir_*` twin);
+      frame → `+0`, colour-only variant incl. halflife.wad's stock colour twins,
+      re-tinted `cir_*` twin or add-on palette recolour);
    3. a tileable material from the vetted table.
    Precedent frequency is habit, not proof — a family-name match is not a layout
    match. When unsure, preview the images ("Previewing textures"); if you can't,
@@ -64,7 +67,10 @@ submodule pointer in `hl-mods`.
    Copy the layout of `maps/frost_party_detail.txt` or `maps/cryotamination_detail.txt`.
 5. **Validate** with the script under "Validating a detail file": every target TGA
    exists with exact case, no duplicate keys, every WAD texture covered, and
-   `scan-gaps.ps1` reports `Total gaps: 0`. Don't run `apply-gaps.ps1` on a
+   `scan-gaps.ps1` reports `Total gaps: 0`. After a reskin the add-on WAD still holds
+   the swapped-out originals, so "covered" means the map's faces plus the frame/tile
+   families they use; the snippet's `UNCOVERED` lines for retired textures are
+   expected. Don't run `apply-gaps.ps1` on a
    hand-authored file.
 6. **Report** to the maintainer: entry count, departures from project precedent,
    and the textures whose layout match was not visually verified.
@@ -273,6 +279,16 @@ Follow "Procedure" at the top of this file. Worked examples:
   `out_roof2` → `stone3`, `{grass1` → `rockout`. Reskin pass: 31 swapped-out
   entries (incl. whole `-Nsilo2_p2b`/`-Nout_rk5`/`-Nsilo2_wall2` families) retired,
   26 added; `{ladder2` → `{LADDER1` (same rail/rung layout, colour variant).
+- `rimewaste_detail.txt` (add-on, 324 entries, written once for the already-reskinned
+  map; review round 3 retired `crate09/b/c` for `cir_crate11` → `cir_crate16` and
+  `cir_crate15`). Keys = the reskinned `.map` faces plus every `+N`/`+a`/`-N` member of the
+  families it uses, looked up in the base WADs *and* the add-on WAD (a swapped-in
+  `+0~light5a` or `-0silo2_p2` brings frames/tiles from halflife.wad). 74 exact TGAs,
+  41 same-layout siblings, 15 lights/liquids, 195 materials (mostly `dt_metal1`).
+  Unverified layout picks (precedent from frost_party/cryotamination, not compared
+  side by side): `silo2_w2`/`silo2_w2c` → `silo2_w2b`, `out_wall3c`/`out_wall3d` →
+  `out_wall3b`, `fifties_cmp3a` → `fifties_cmp3b`, `tnnl_flr4c` → `tnnl_flr4`,
+  `-Nsilo2_cor2` → `silo2_cor2`, `-Nout_wall9` → `out_wall9`, `~light3f` → `light3b`.
 
 ### After a Cold Ice reskin (`workspace/ai/map_retexture.md`)
 
@@ -287,6 +303,11 @@ A reskin swaps textures in the `.map`, so the detail file must follow:
    `cir_gen95c` → `generic95c`, `cir_generic015n` → `generic015n`, `cirte4_flr02` →
    `crete4_flr02`, `cir_silo2b` → `c1a4_silo2b`, `cir_pan1` → `-0c2a4_pan1`,
    `cir_crate33` → `xcrate9a`. The twin list is in `ai/map_retexture.md` §4.
+   The same holds for halflife.wad's stock colour twins (`tnnl_w5e` → `tnnl_w5e3`,
+   `c1a1_dr3` → `c1a1_dr3b`, `-Nsilo2_p2` → `silo2_p2`) and for palette-only
+   recolours an add-on ships (`cir_c1a4i_w1s`/`cir_c1a4i_w1v` → `c1a4i_w1a`/`c1a4i_w1b`
+   in rimewaste). When the original has no named TGA either (`c1a3_w2a` →
+   `cir_c1a3_w2a`), use a material (`wall_generic` for painted concrete).
 3. A texture placed with `fit=1` (rescaled to its own size) keeps its own layout, so map
    it by the *new* texture (e.g. `cir_pan1` swapped in for `trrm_pan4` uses the
    `c2a4_pan1` relief, not `trrm_pan4`'s).
